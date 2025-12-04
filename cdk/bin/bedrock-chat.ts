@@ -5,7 +5,6 @@ import { BedrockChatStack } from "../lib/bedrock-chat-stack";
 import { BedrockRegionResourcesStack } from "../lib/bedrock-region-resources";
 import { FrontendWafStack } from "../lib/frontend-waf-stack";
 import { LogRetentionChecker } from "../rules/log-retention-checker";
-import { Language } from "../lib/constructs/bot-store";
 import { getBedrockChatParameters } from "../lib/utils/parameter-models";
 import { bedrockChatParams } from "../parameter";
 
@@ -83,25 +82,17 @@ const chat = new BedrockChatStack(
     enableIpV6: params.enableFrontendIpv6 && params.allowedIpV6AddressRanges.length > 0,
     identityProviders: params.identityProviders,
     userPoolDomainPrefix: params.userPoolDomainPrefix,
-    publishedApiAllowedIpV4AddressRanges:
-      params.publishedApiAllowedIpV4AddressRanges,
-    publishedApiAllowedIpV6AddressRanges:
-      params.publishedApiAllowedIpV6AddressRanges,
     allowedIpV4AddressRanges: params.allowedIpV4AddressRanges,
     allowedIpV6AddressRanges: params.allowedIpV6AddressRanges,
     allowedSignUpEmailDomains: params.allowedSignUpEmailDomains,
     autoJoinUserGroups: params.autoJoinUserGroups,
     selfSignUpEnabled: params.selfSignUpEnabled,
     documentBucket: bedrockRegionResources.documentBucket,
-    enableRagReplicas: params.enableRagReplicas,
     enableBedrockGlobalInference: params.enableBedrockGlobalInference,
     enableBedrockCrossRegionInference: params.enableBedrockCrossRegionInference,
     enableLambdaSnapStart: params.enableLambdaSnapStart,
     alternateDomainName: params.alternateDomainName,
     hostedZoneId: params.hostedZoneId,
-    enableBotStore: params.enableBotStore,
-    enableBotStoreReplicas: params.enableBotStoreReplicas,
-    botStoreLanguage: params.botStoreLanguage,
     globalAvailableModels: params.globalAvailableModels,
     tokenValidMinutes: params.tokenValidMinutes,
     devAccessIamRoleArn: params.devAccessIamRoleArn,

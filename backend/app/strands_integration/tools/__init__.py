@@ -1,3 +1,0 @@
-"""
-Strands tools integration.
-"""
